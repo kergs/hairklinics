@@ -25,7 +25,6 @@ from decimal import Decimal
 
 logger = logging.getLogger(__name__)
 class AvailabilityView(APIView):
-    run_cleanup()
     def get(self, request):
         serializer = AvailabilityQuerySerializer(data=request.query_params)
         serializer.is_valid(raise_exception=True)
