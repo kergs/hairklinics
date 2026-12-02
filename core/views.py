@@ -1,7 +1,7 @@
 from datetime import date, datetime
 from django.conf import settings
 from django.db.models import Prefetch
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from barbers.models import Barber
 from bookings.models import TimeBlock
 from services.models import ServiceCategory, Service
@@ -36,6 +36,8 @@ def _block_label():
 
 
 def home(request):
+    if settings.MAIN_SITE_URL:
+        return redirect(settings.MAIN_SITE_URL)  # temporary redirect, easy to undo
     return render(request, 'home.html', {
         'slides': HeroSlide.objects.filter(is_active=True),
         'categories': ServiceCategory.objects.filter(services__is_active=True).distinct(),

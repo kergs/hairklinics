@@ -64,6 +64,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'core.context_processors.site_links',
             ],
         },
     },
@@ -150,6 +151,10 @@ else:
 DEFAULT_FROM_EMAIL = 'Hair Klinics <bookings@hairklinics.com>'
 SERVER_EMAIL = DEFAULT_FROM_EMAIL
 
+
+# Where the business's real home page lives. If set, the logo links there
+# and this site's own home page forwards there.
+MAIN_SITE_URL = config('MAIN_SITE_URL', default='')
 # --- Booking rules ---------------------------------------------------------
 BOOKING_HOLD_MINUTES = 30
 BOOKING_CLAIMED_HOLD_HOURS = 12

@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{% block title %}Hair Klinics — Precision Cuts, Nottingham{% endblock %}</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAFAUlEQVR42u2bTW8bVRSG3/fOHcdxXbtxWokFSERULJouQFBABQlVamELVfsLKvgHlBVsugLWCAnUPVKrFrEDFt1Axadg0bCokIIESIhQp5M6zsfMvS+LGbd2mzRxbAfHniONFzOeqznPnDP3nHvPIR4UZocHgENTlVdFvgbgRUiPgyxn14dRBKkB8ncA31D6bGFx6YvsmgGg7OhQtl3MXcVr1TMi3iLwXPo3QcKeELKlmiDgewofLNSjy/freD8AA8BXq9Wp0OhjGnMGACQpu8EM8Zt/0BKyZyZTHPL+cuz5ZhRFi+0Q2K78oUOlR+TCr0gelZRk5w32tngAnqSVdINBfGphofl3S2e2FKxWq5UwwNckZyXFAEKMlsQkQ0lzscNLURQtoc2sfWh0cYSVB4BQUkxyNjS6mFlG6h+1WvX1gLySmb3FaEtC0jrpdL0eXTUAAkLvZB8OYvSFAJTpHLBWq5wy5JfpjDEWANJZgqCXXjEEzjLV22N8xBMEgbOG4PFNgqJRdwMQPG4lzGTRoRkjAEYSJMwYEiWMqZAo9WXKM9zMgwSQyGh3Hc+TRHrjxmP7PuQmPQOQgOaaf8h1wVqDgiXUhYOux0KSOGSh/IYyUTAg/ycAJJAkwoH9Id49fxiTxQDOq+OBvAfKpQDXvruFTy79gfKkhd/CFAyJxkqCN84+hhPPT6PRdDCmE3hgiOaqw4UPf8PtOzGs5Y4zVdvr2w9D4vjTU6iULWKnzB2ykMsJU9UQf/2ziiTJ4Gh7YJ+c2YcTL0xjMYphg3uDegFhQESNBGHInlP0vrhAo5mkD+46LcA5IQiI1TXflamSwOqax1IjQWM5QdAGQAJsQDSaSV/WJ/rzETRMD6FD0Za57sRPyfTe1tjtY95/rqdnx5hLDiAHkAPIAeQAcgA5gPGVga4ABwGxvOLw8rFpfP7Rs2lSs1X4yjSJOjhVwPKK6wiD9xyANCMUqmWL6QPdbTUkieC89rYFtGeFsetOGQI95/pDA4Ac3hXXXQEgpa7QbYY5EhYgAYWQmCzabefvJLCy6rAea+AQ7OCVN5j/s4mf5iIUQrMlBBJYjz2ema1i5tES1mM/UAgDBeC9MFk0+HEuwtvv/4rSZLjllz0wRHMlxnvnj+DI4TJW1wY7Fe6aC5RKIQ6UtwcATO/ZjZKcXfsIOpfO69uZ253bvXqkPBfIAeQAcgA5gBxADmB8pS+BkPe6e3Ruj6eBz06CGglwG4wppfWtvk+LJT0DIIFyyWL/vo23xytli+KE6QqCBBQnDCplC+e04fa4V38WTGyvysexcP3nxYcWSNycX952EYMEWEvcnF/GtW9vPbRAIu5DusyDtWpPtiQBa+sDKJFJhCTxw1si024FpeJmrQQ7K5IS0mxwomCHv0iq5ZebrnfvMK2TUuu5h2RA06CE5rhOgRKahsR85mfjVStMgsS8EXR94HY2hC8//dF1I+CSxrFWOO0PuEQAwXSt8oOheUqSBxCMuPKOpPHyv9yqLx0zAJzAC2g12o2H+TPT2RkAQb0eXZX3V0haAPEIKx+TtPL+Sr0eXQUQtDasTex5TtIcyXBEIdxrm/M8l33zdLeDMoqi2wzik5JuZBCSEZkaPdJOsTBrnDwZRdHt1rWgzS9MsxnfCQvFTw30BI05mrWdttpQib3XOkuShqTJWmdP1+uNf7FB62z7AsnYNk+3nxub9vn/AF9BhAsZt2Y8AAAAAElFTkSuQmCC">
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -33,7 +34,7 @@ body{background:var(--charcoal-950); color:var(--ivory); font-family:'Inter',san
 
 <header class="sticky top-0 z-40 backdrop-blur-md bg-[var(--charcoal-950)]/80 border-b border-[var(--charcoal-700)]">
   <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-    <a href="{% url 'home' %}" class="font-display text-lg tracking-wide">HAIR <span class="text-[var(--gold-400)]">KLINICS</span></a>
+    <a href="{% if MAIN_SITE_URL %}{{ MAIN_SITE_URL }}{% else %}{% url 'home' %}{% endif %}" class="font-display text-lg tracking-wide">HAIR <span class="text-[var(--gold-400)]">KLINICS</span></a>
     <nav class="hidden md:flex items-center gap-8 text-sm text-[var(--steel-300)] font-medium">
       <a href="{% url 'services' %}" class="nav-link hover:text-[var(--ivory)]">SERVICES</a>
       <a href="{% url 'gallery' %}" class="nav-link hover:text-[var(--ivory)]">GALLERY</a>
